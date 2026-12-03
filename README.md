@@ -35,7 +35,7 @@ flowchart TB
         MTA["<b>Postfix (MTA)</b><br/>SMTP Port 25 / 587"]
         MDA["<b>Dovecot (MDA)</b><br/>IMAP Port 143 & Namespace"]
         Maildir[("<b>Penyimpanan Maildir</b><br/>~/Maildir/{new,cur,tmp}")]
-        PAM["<b>Akun Sistem Linux</b><br/>(naufalam & dahta)"]
+        PAM["<b>Akun Sistem Linux</b><br/>"]
     end
 
     Klien <-->|"HTTP (Port 80)"| Web
