@@ -45,6 +45,7 @@ flowchart TB
     MTA -->|"Local Delivery"| Maildir
     MDA <-->|"Baca / Tulis"| Maildir
     MDA -->|"Autentikasi PAM"| PAM
+```
 
 Nama File,Lokasi Asli di Server,Fungsi Utama
 postfix-main.cf,/etc/postfix/main.cf,"Mengatur identitas hostname (mail.tim2-so.lab), mydestination, jaringan lokal (mynetworks), dan direktori home_mailbox = Maildir/."
