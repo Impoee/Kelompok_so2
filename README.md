@@ -24,7 +24,7 @@ Dokumentasi konfigurasi layanan **Mail Server** dan **Webmail** berbasis Ubuntu 
 
 ## Arsitektur Layanan
 
-```mermaid
+```![Arsitektur Layanan](arsitektur-layanan.png)
 flowchart TB
     Klien["<b>KLIEN</b><br/>Browser (Firefox / Chrome)"]
 
