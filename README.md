@@ -24,33 +24,15 @@ Dokumentasi konfigurasi layanan **Mail Server** dan **Webmail** berbasis Ubuntu 
 
 ## Arsitektur Layanan
 
-```![Arsitektur Layanan](arsitektur-layanan.png)
-flowchart TB
-    Klien["<b>KLIEN</b><br/>Browser (Firefox / Chrome)"]
+![Arsitektur Layanan](arsitektur-layanan.png)
 
-    subgraph Server["<b>VM SERVER - Ubuntu 24.04 LTS (mail.tim2-so.lab)</b>"]
-        direction TB
-        Web["<b>Apache2 + PHP 8.3</b><br/>Roundcube Webmail"]
-        DB[("<b>MySQL / MariaDB</b><br/>Database Roundcube")]
-        MTA["<b>Postfix (MTA)</b><br/>SMTP Port 25 / 587"]
-        MDA["<b>Dovecot (MDA)</b><br/>IMAP Port 143 & Namespace"]
-        Maildir[("<b>Penyimpanan Maildir</b><br/>~/Maildir/{new,cur,tmp}")]
-        PAM["<b>Akun Sistem Linux</b><br/>"]
-    end
+## Daftar File Konfigurasi di Repository
 
-    Klien <-->|"HTTP (Port 80)"| Web
-    Web <-->|"SQL"| DB
-    Web -->|"SMTP"| MTA
-    Web <-->|"IMAP (Port 143)"| MDA
-    MTA -->|"Local Delivery"| Maildir
-    MDA <-->|"Baca / Tulis"| Maildir
-    MDA -->|"Autentikasi PAM"| PAM
-```
-
-Nama File,Lokasi Asli di Server,Fungsi Utama
-postfix-main.cf,/etc/postfix/main.cf,"Mengatur identitas hostname (mail.tim2-so.lab), mydestination, jaringan lokal (mynetworks), dan direktori home_mailbox = Maildir/."
-dovecot-10-mail.conf,/etc/dovecot/conf.d/10-mail.conf,"Menentukan lokasi penyimpanan email (mail_location = maildir:~/Maildir) serta konfigurasi namespace inbox untuk folder Sent, Drafts, Trash, dan Junk."
-README.md,—,"Dokumentasi arsitektur, struktur file, dan panduan pengujian server."
+| Nama File | Lokasi Asli di Server | Fungsi Utama |
+| :--- | :--- | :--- |
+| `postfix-main.cf` | `/etc/postfix/main.cf` | Mengatur identitas hostname (`mail.tim2-so.lab`), `mydestination`, jaringan lokal (`mynetworks`), dan direktori `home_mailbox = Maildir/`. |
+| `dovecot-10-mail.conf` | `/etc/dovecot/conf.d/10-mail.conf` | Menentukan lokasi penyimpanan email (`mail_location = maildir:~/Maildir`) serta konfigurasi `namespace inbox` untuk folder Sent, Drafts, Trash, dan Junk. |
+| `README.md` | — | Dokumentasi arsitektur, struktur file, dan panduan pengujian server. |
 
 ## Alur Pengiriman & Pengujian Email
 1. **Penulisan Pesan:** Pengguna login ke antarmuka webmail di `http://mail.tim2-so.lab/roundcube/` menggunakan akun sistem Linux (`naufalam` atau `dahta`).
